@@ -65,7 +65,7 @@ DEFAULT_SETTINGS = {
     "finance": {
         "currency": "AUD", "fuel_price_per_l": 1.85, "labour_rate_per_h": 135.0, "margin_per_t": 4.5,
         "operating_cost_per_h": {"haul_truck": 420, "excavator": 560, "loader": 310, "pump": 85, "water_truck": 150, "dozer": 260},
-        "budget_per_day": {"fuel": 52000, "maintenance": 6000, "operating": 82000},
+        "budget_per_day": {"fuel": 64000, "maintenance": 6000, "operating": 94000},
     },
 }
 

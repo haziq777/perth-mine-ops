@@ -15,6 +15,8 @@ the tonnes may be recovered later, so it is an exposure, not a loss.
 """
 from . import analytics as A
 
+MIN_BASELINE_H = 2.0          # a per-truck rate needs at least this many operating hours behind it
+
 BASES = {
     "recorded": "Read from a system of record.",
     "calculated": "A recorded quantity multiplied by a configured assumption.",
@@ -102,7 +104,7 @@ def deferred_production(ops, start, end, eqt, fin, now):
             continue
         t = next((x for x in prod["by_truck"] if x["equipment_id"] == m["equipment_id"]), None)
         hrs = base_op.get(m["equipment_id"], 0)
-        rate = (t["tonnes"] / hrs) if t and hrs > 5 else None
+        rate = (t["tonnes"] / hrs) if t and hrs >= MIN_BASELINE_H else None
         if rate is None:
             continue
         d = m["down_unplanned_h"] * rate

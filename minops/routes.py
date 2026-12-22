@@ -8,7 +8,7 @@ import time
 from datetime import date
 
 from . import analytics as A
-from . import controls, dq, finance
+from . import controls, copilot, dq, finance, scenarios
 from .db import connect, utc_iso
 from .ops import EQUIPMENT, TYPE_LABEL
 from .security import ROLES, permission_matrix_markdown
@@ -174,3 +174,42 @@ def extension(api):
                      "database_bytes": size, "tables": tables, "sse_subscribers": ops.subscriber_count(),
                      "retention_days": 30, "assets": len(EQUIPMENT)}
     R("GET", "/api/system", "monitor.view", system)
+
+    # ---- copilot (read-only) ----
+    def ask(c):
+        q = c.body.get("question")
+        if not isinstance(q, str):
+            raise ValueError("question must be text")
+        res = copilot.ask(ops, c.principal, q)
+        if auth:
+            auth.audit(c.principal.username, "copilot.ask", f"intent:{res['intent']}", "denied" if res["refused"] else "success",
+                       detail={"length": len(q)}, role=c.principal.role, ip=c.ip)
+        return 200, res
+    R("POST", "/api/copilot", "copilot.use", ask)
+    R("GET", "/api/copilot/examples", "copilot.use", lambda c: (200, {"examples": copilot.EXAMPLES}))
+
+    # ---- guided demonstration scenarios: isolated sandboxes, never the live data ----
+    demo_cache, demo_lock = {}, __import__("threading").Lock()
+
+    R("GET", "/api/demo", "ops.view", lambda c: (200, {"scenarios": [
+        {"id": k, "title": v[0], "description": v[1], "result": demo_cache.get(k)} for k, v in scenarios.SCENARIOS.items()],
+        "note": "Each scenario runs in a separate temporary instance and cannot change live data."}))
+
+    def demo_run(c):
+        name = c.params["name"]
+        if name not in scenarios.RUNNERS:
+            return 404, {"error": "unknown scenario", "code": "not_found"}
+        with demo_lock:
+            res = scenarios.run(name)
+            demo_cache[name] = res
+        if auth:
+            auth.audit(c.principal.username, "demo.run", f"scenario:{name}", role=c.principal.role, ip=c.ip)
+        return 200, res
+    R("POST", "/api/demo/{name}/run", "simulation.run", demo_run)
+
+    def demo_reset(c):
+        demo_cache.clear()
+        if auth:
+            auth.audit(c.principal.username, "demo.reset", "scenarios", role=c.principal.role, ip=c.ip)
+        return 200, {"reset": True}
+    R("POST", "/api/demo/reset", "simulation.run", demo_reset)
