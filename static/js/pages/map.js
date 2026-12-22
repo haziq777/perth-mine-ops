@@ -1,4 +1,4 @@
-import { S, api, esc, fmt, badge, on, setHTML, TYPE_LABEL, RULE_TEXT, can, toast } from "../core.js";
+import { DEMO, S, api, esc, fmt, badge, on, setHTML, TYPE_LABEL, RULE_TEXT, can, toast } from "../core.js";
 import { spark, COLORS } from "../charts.js";
 
 const metres = (a, b) => Math.hypot((a[0] - b[0]) * 111320, (a[1] - b[1]) * 111320 * Math.cos((a[0] * Math.PI) / 180));
@@ -40,7 +40,7 @@ export default {
       street: L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }),
     };
     map.attributionControl.addAttribution("Site geometry © OpenStreetMap contributors (ODbL). Operational data is synthetic.");
-    tiles.sat.addTo(map);
+    if (!DEMO) tiles.sat.addTo(map);
     const G = { areas: L.layerGroup(), roads: L.layerGroup(), routes: L.layerGroup(), equip: L.layerGroup(), trails: L.layerGroup(), cluster: L.layerGroup() };
     const labelled = new Set(), labelTips = [];
     for (const r of site.roads) { const haul = /haul/i.test(r.name || ""); L.polyline(r.coords, haul ? { color: "#d6a23f", weight: 3, opacity: 0.9 } : { color: "#fff", weight: 1.3, opacity: 0.4 }).bindTooltip(r.name || r.kind, { sticky: true }).addTo(G.roads); }
@@ -170,6 +170,7 @@ export default {
       document.getElementById("map").classList.toggle("schematic", b === "schem");
       document.querySelectorAll("#base button").forEach((x) => x.classList.toggle("on", x.dataset.b === b));
     };
+    if (DEMO) setBase("schem");           // the public demo starts on the schematic view so it needs no third-party tiles until asked
     document.getElementById("base").onclick = (e) => { const b = e.target.closest("[data-b]"); if (b) setBase(b.dataset.b); };
     document.getElementById("layers").onchange = (e) => {
       const k = e.target.dataset.l, on_ = e.target.checked; if (!k) return;

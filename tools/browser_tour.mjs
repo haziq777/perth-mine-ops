@@ -1,7 +1,7 @@
 // Browser tour: signs in, opens each page in headless Chrome, saves screenshots and prints a JSON report
 // (console errors, horizontal scroll, empty pages, error banners, basic accessibility). The app must be running.
 // usage: node tools/browser_tour.mjs <outdir> <width> <height> <user> [pages comma list]
-// env: CHROME=/path/to/chrome (default: macOS Google Chrome)
+// env: CHROME=/path/to/chrome (default: macOS Google Chrome); TOUR_URL=http://host/ tours the static demo (no sign-in)
 import { spawn } from "node:child_process";
 import { writeFileSync, mkdtempSync, mkdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -25,8 +25,9 @@ const send = (method, params = {}) => new Promise((res) => { const i = ++id; pen
 const ev = async (expression) => (await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true })).result.result?.value;
 await send("Page.enable"); await send("Runtime.enable"); await send("Log.enable");
 await send("Emulation.setDeviceMetricsOverride", { width: +W, height: +Hh, deviceScaleFactor: 1, mobile: +W < 700 });
-await send("Page.navigate", { url: "http://127.0.0.1:8090/login.html" }); await sleep(1200);
-await ev(`document.getElementById('u').value=${JSON.stringify(user)}; document.getElementById('p').value=${JSON.stringify(creds[user])}; document.getElementById('form').requestSubmit()`);
+const DEMO_URL = process.env.TOUR_URL;   // set to tour the static demo, which has no sign-in
+await send("Page.navigate", { url: DEMO_URL || "http://127.0.0.1:8090/login.html" }); await sleep(1200);
+if (!DEMO_URL) await ev(`document.getElementById('u').value=${JSON.stringify(user)}; document.getElementById('p').value=${JSON.stringify(creds[user])}; document.getElementById('form').requestSubmit()`);
 await sleep(3500);
 console.error("after login:", await ev("location.href + ' ' + document.body.innerText.slice(0,160)"), JSON.stringify(logs.slice(0,5)));
 const pages = (pagesArg || "overview,map,fleet,equipment/HT-04,production,health,alerts,workorders,maintenance,executive,finance,fuel,shifts,integration,monitor,dq,export,system,users,audit,security,settings,demo,copilot").split(",");

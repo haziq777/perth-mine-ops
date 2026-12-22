@@ -2,6 +2,8 @@
 
 **Integrated mining operations intelligence**, set on a real Western Australian mine site about 120 km south-east of Perth. Equipment telemetry flows through validation and rules into alerts, ERP work orders, KPIs, finance and Power BI-ready data, with a live satellite map and role-based access. Python standard library, SQLite and vanilla JavaScript: no framework, no build step, nothing to install.
 
+**Live demo: https://haziq777.github.io/perth-mine-ops/** (read-only snapshot of the synthetic data, no sign-in; see [Public demo](#public-demo)).
+
 ![Operations overview](docs/screenshots/overview.png)
 
 > **What is real and what is not.** The map is real: pit outlines, plant and haul roads come from OpenStreetMap, over Esri satellite imagery. Everything operational is **synthetic**: machines, readings, alerts, work orders, costs and the "ERP". Nothing here uses real company data, connects to real equipment, or is affiliated with any mine operator. The UI carries a permanent Synthetic Data badge.
@@ -33,6 +35,10 @@ Navigation is filtered by role; a page a role may not open says so, and the API 
 | ![Map](docs/screenshots/map.png) | ![Finance](docs/screenshots/finance.png) |
 | ![ERP integration](docs/screenshots/integration.png) | ![Asset health](docs/screenshots/health.png) |
 | ![Shifts](docs/screenshots/shifts.png) | ![Data quality](docs/screenshots/dq.png) |
+
+## Public demo
+
+https://haziq777.github.io/perth-mine-ops/ runs the same front end as static files on GitHub Pages. With no server behind it, every page reads a frozen JSON snapshot captured from the running application (`python3 tools/build_demo.py`), so it is clearly labelled **Snapshot** and nothing in it is live. Actions that change data are disabled. Three things are recomputed in the browser from recorded runs: the finance what-if sliders (the formula is linear, so it matches the server to within rounding), the copilot (example questions and two refusals only) and the five guided scenarios (replayed results). The map starts on the schematic view and loads Esri or OpenStreetMap tiles only if you choose Satellite or Street. Run it locally for the live version.
 
 ## Architecture
 
@@ -125,5 +131,5 @@ See [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
 - No MFA or SSO, no encryption at rest, retention is configured but no purge job exists, and the audit log is not tamper-evident.
 - Health scoring and anomaly detection are rule-based and statistical. **No machine-learning model was built**, so there are no precision or recall figures to report.
 - Pump energy and pumped water volume cannot be computed from this data and are shown as unavailable.
-- No Historical Analytics page (deliberately not shown), no `.pbix` file (the guide rebuilds it), and no public browser-only demo build yet.
+- No Historical Analytics page (deliberately not shown), no `.pbix` file (the guide rebuilds it), and the public demo is a frozen snapshot, not a live system.
 - Map tiles come from third-party servers; keep use low-traffic and check their terms before any public hosting.

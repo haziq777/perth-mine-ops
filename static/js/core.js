@@ -35,8 +35,11 @@ const bus = new EventTarget();
 export const on = (type, fn) => { const h = (e) => fn(e.detail); bus.addEventListener(type, h); return () => bus.removeEventListener(type, h); };
 export const emit = (type, detail) => bus.dispatchEvent(new CustomEvent(type, { detail }));
 
+import { demoApi } from "./demo.js";
+export const DEMO = !!document.querySelector('meta[name="mo-demo"]');
 export class ApiError extends Error { constructor(status, body) { super(body?.error || `HTTP ${status}`); this.status = status; this.body = body; } }
 export async function api(path, { method = "GET", body } = {}) {
+  if (DEMO) return demoApi(path, method, body, (status, error) => { throw new ApiError(status, { error }); });
   const headers = {};
   if (body !== undefined) headers["Content-Type"] = "application/json";
   if (method !== "GET" && S.me) headers["X-CSRF-Token"] = S.me.csrf;
@@ -99,6 +102,7 @@ const throttled = (fn, ms, key) => () => { if (key.t) return; key.t = setTimeout
 const tFleet = {}, tSlow = {};
 const schedFleet = throttled(refreshFleet, 1500, tFleet), schedSlow = throttled(refreshSlow, 400, tSlow);
 export function connectStream() {
+  if (DEMO) { S.connected = true; emit("conn"); return { close() {} }; }
   const es = new EventSource("/events");
   es.onopen = () => { S.connected = true; emit("conn"); };
   es.onerror = () => { S.connected = false; emit("conn"); };

@@ -22,3 +22,5 @@
 | 7 | Duplicate ERP work orders after lost response | Low | Medium | Idempotency key, tested with lost-response test | Low |
 | 8 | Third-party tile services change terms or block use | Medium | Low | Schematic map works with no external tiles | Low |
 | 9 | Optional ML anomaly model not built | n/a | Low | UI states rule-based and statistical checks only | Low |
+| 10 | Public demo mistaken for a live system | Medium | Low | Snapshot badge, read-only toast, README wording | Low |
+| 11 | Snapshot build leaks local paths or personal data | Low | Medium | Build scans output and aborts; synthetic data only | Low |

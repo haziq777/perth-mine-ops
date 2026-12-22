@@ -21,7 +21,13 @@ This is a demonstration. Do not host it publicly with the demo accounts. At mini
 
 ## Public portfolio demo
 
-Not built. If built, it must be a browser-only static page with simulated data, no backend and the schematic map as the default. Check OpenStreetMap (ODbL) and Esri imagery terms before using tiles. **Publishing needs the owner's explicit approval.**
+A static build for GitHub Pages: https://haziq777.github.io/perth-mine-ops/
+
+```bash
+python3 app.py &                    # the demo is captured from the running app
+python3 tools/build_demo.py         # writes demo-dist/ (git-ignored) after a scan for local paths, e-mail addresses and the admin password
+```
+Publish `demo-dist/` as the root of the `gh-pages` branch and serve that branch with Pages. The build refuses to finish if the scan finds anything sensitive. Every page reads `data/*.json` snapshots, so the demo is read-only and frozen at the moment of capture; rebuild to refresh it. Satellite and street map tiles come from Esri and OpenStreetMap servers only when a visitor selects them (the default is the schematic view); keep traffic low and check their terms before promoting the page widely.
 
 ## Tests
 

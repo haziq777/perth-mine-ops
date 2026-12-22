@@ -1,4 +1,5 @@
-import { $, $$, S, api, can, esc, emit, fmt, icon, on, pages, refreshFleet, refreshSlow, connectStream, toast, ApiError, setHTML } from "./core.js";
+import { demoKey } from "./demo.js";
+import { DEMO, $, $$, S, api, can, esc, emit, fmt, icon, on, pages, refreshFleet, refreshSlow, connectStream, toast, ApiError, setHTML } from "./core.js";
 import overview from "./pages/overview.js";
 import mapPage from "./pages/map.js";
 import fleet from "./pages/fleet.js";
@@ -30,8 +31,9 @@ const ALL = [overview, mapPage, fleet, production, health, alerts, workorders, m
 const SECTIONS = ["Operations", "Maintenance", "Business Intelligence", "Data and Systems", "Administration", "Tools"];
 let current = null, cleanup = null;
 
-const shiftLabel = () => { const h = new Date(Date.now() + 8 * 3600e3).getUTCHours(); return h >= 6 && h < 18 ? "Day shift 06:00–18:00" : "Night shift 18:00–06:00"; };
-const awstClock = () => new Date().toLocaleTimeString("en-AU", { timeZone: "Australia/Perth", hour12: false }) + " AWST";
+const nowMs = () => (DEMO && S.me?.snapshot_ms ? S.me.snapshot_ms : Date.now());      // the public demo shows the moment its data was captured
+const shiftLabel = () => { const h = new Date(nowMs() + 8 * 3600e3).getUTCHours(); return h >= 6 && h < 18 ? "Day shift 06:00–18:00" : "Night shift 18:00–06:00"; };
+const awstClock = () => new Date(nowMs()).toLocaleTimeString("en-AU", { timeZone: "Australia/Perth", hour12: false }) + " AWST";
 
 function shell() {
   const nav = SECTIONS.map((sec) => {
@@ -64,7 +66,7 @@ function shell() {
   $("#burger").onclick = () => $("#shell").classList.toggle("navopen");
   if (innerWidth <= 800) $("#burger").style.display = "";
   $("#prof-menu").innerHTML = `<div class="it"><b>${esc(S.me.display_name)}</b><br><span class="muted small">${esc(S.me.role_label)} · <span class="mono">${esc(S.me.username)}</span></span></div><hr><a class="it" href="#/settings">Settings and password</a><button class="it" id="signout">Sign out</button>`;
-  $("#signout").onclick = async () => { try { await api("/api/logout", { method: "POST", body: {} }); } catch {} location.href = "/login.html"; };
+  $("#signout").onclick = async () => { if (DEMO) { toast("This is a public read-only demo, so there is no session to end.", "info"); return; } try { await api("/api/logout", { method: "POST", body: {} }); } catch {} location.href = "/login.html"; };
   for (const [btn, menu] of [["#bell", "#bell-menu"], ["#prof", "#prof-menu"]]) {
     $(btn).onclick = (e) => { e.stopPropagation(); $$(".menu").forEach((m) => m !== $(menu) && m.classList.add("hidden")); $(menu).classList.toggle("hidden"); renderBell(); };
   }
@@ -119,14 +121,19 @@ async function route() {
 
 async function boot() {
   try { S.me = await api("/api/me"); } catch { return; }
-  S.site = await (await fetch("/site.json")).json();
+  S.site = await (await fetch(DEMO ? "site.json" : "/site.json")).json();
   await Promise.all([refreshFleet(), refreshSlow().catch(() => {})]);
   shell();
-  const tick = () => { $("#clock").textContent = awstClock(); $("#shift").textContent = shiftLabel(); $("#updated").textContent = S.lastUpdate ? `Updated ${Math.max(0, Math.round((Date.now() - S.lastUpdate) / 1000))}s ago` : ""; };
+  const tick = () => { $("#clock").textContent = awstClock(); $("#shift").textContent = shiftLabel(); $("#updated").textContent = DEMO ? `Snapshot ${S.me.snapshot_awst || ""}` : S.lastUpdate ? `Updated ${Math.max(0, Math.round((Date.now() - S.lastUpdate) / 1000))}s ago` : ""; };
   tick(); setInterval(tick, 1000);
-  on("conn", () => { const l = $("#live"); l.innerHTML = `<i class="dot ${S.connected ? "on" : "off"}"></i><span>${S.connected ? "Live" : "Reconnecting"}</span>`; });
+  on("conn", () => { const l = $("#live"); l.innerHTML = `<i class="dot ${S.connected ? "on" : "off"}"></i><span>${DEMO ? "Snapshot" : S.connected ? "Live" : "Reconnecting"}</span>`; });
   on("slow", renderBell); on("event", (ev) => { if (ev.type === "alert_opened") toast(ev.detail, ev.severity === "critical" ? "bad" : "warn", `${ev.equipment_id}: alert`); });
   renderBell(); connectStream();
+  if (DEMO) document.addEventListener("click", (e) => {            // downloads point at pre-generated files in the static demo
+    const a = e.target.closest("a[href]"), h = a && a.getAttribute("href");
+    if (h && (h.startsWith("/api/") || h.startsWith("/export/"))) a.setAttribute("href", "data/" + demoKey(h));
+  }, true);
+  if (DEMO) toast("Public demo: a frozen snapshot of synthetic data. Actions that change data are disabled.", "info", "Read-only");
   setInterval(() => { refreshFleet().catch(() => {}); refreshSlow().catch(() => {}); }, 20000);
   window.addEventListener("hashchange", route); route();
 }

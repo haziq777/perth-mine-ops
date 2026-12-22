@@ -65,4 +65,4 @@ flowchart TD
 ## Two run modes
 
 1. **Full application** (`python3 app.py`): all features, backend required.
-2. **Public portfolio demo**: a browser-only static build is **not implemented yet**. It must not be published without explicit owner approval, and map tile licensing needs checking first (see `DEPLOYMENT.md`).
+2. **Public portfolio demo** (https://haziq777.github.io/perth-mine-ops/): the same front end with `meta mo-demo`, where `api()` reads frozen snapshots from `data/` (`static/js/demo.js`, built by `tools/build_demo.py`). Read-only by construction: there is no server to write to.
