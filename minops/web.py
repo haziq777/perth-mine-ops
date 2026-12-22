@@ -214,10 +214,21 @@ def _core_routes(api):
     R("POST", "/production", None, lambda c: ops.ingest_cycle(c.body), "device")
 
     # exports
-    R("GET", "/export", "export.view", lambda c: (200, {"tables": sorted(export.build(ops))}))
+    def since_arg(c):
+        v = c.arg("since")
+        if v and not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", v):
+            raise ValueError("since must look like 2026-01-31T00:00:00Z")
+        return v
+
+    def export_index(c):
+        tables = export.build(ops, since_arg(c))
+        return 200, {"tables": {k: {"rows": len(v[1]), "columns": v[0]} for k, v in sorted(tables.items())},
+                     "incremental_since": since_arg(c), "reconciliation": [dict(zip(tables["export_reconciliation"][0], r))
+                                                                         for r in tables["export_reconciliation"][1]]}
+    R("GET", "/export", "export.view", export_index)
 
     def export_csv(c):
-        tables = export.build(ops)
+        tables = export.build(ops, since_arg(c))
         name = c.params["name"]
         if name not in tables:
             return 404, {"error": "unknown table", "code": "not_found"}
