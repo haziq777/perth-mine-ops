@@ -1,0 +1,8 @@
+check,source_value,export_value,result
+telemetry rows,16948,16948,PASS
+haul cycles,1401,1401,PASS
+payload tonnes,308400.9,308400.9,PASS
+rejected rows,140,140,PASS
+integration events,48,48,PASS
+state intervals,96,96,PASS
+foreign keys without a dimension row,0,0,PASS

@@ -1,0 +1,141 @@
+rejected_id,equipment_key,date_key,received_at,reason
+1,,20261222,2026-12-22T13:13:56Z,unknown equipment
+2,6,20261222,2026-12-22T13:13:56Z,fuel_pct must be a number
+3,4,20261222,2026-12-22T13:13:56Z,engine_temp_c out of range (-40 to 150)
+4,1,20261222,2026-12-22T13:13:57Z,ts is in the future
+5,8,20261222,2026-12-22T13:13:58Z,ts is in the future
+6,,20261222,2026-12-22T13:13:58Z,unknown equipment
+7,,20261222,2026-12-22T13:13:58Z,unknown equipment
+8,7,20261222,2026-12-22T13:13:58Z,fuel_pct must be a number
+9,3,20261222,2026-12-22T13:13:59Z,fuel_pct must be a number
+10,,20261222,2026-12-22T13:13:59Z,unknown equipment
+11,7,20261222,2026-12-22T13:13:59Z,engine_temp_c out of range (-40 to 150)
+12,8,20261222,2026-12-22T13:13:59Z,fuel_pct must be a number
+13,,20261222,2026-12-22T13:13:59Z,unknown equipment
+14,7,20261222,2026-12-22T13:13:59Z,fuel_pct must be a number
+15,4,20261222,2026-12-22T13:14:00Z,ts is in the future
+16,11,20261222,2026-12-22T13:14:00Z,fuel_pct must be a number
+17,10,20261222,2026-12-22T13:14:00Z,engine_temp_c out of range (-40 to 150)
+18,9,20261222,2026-12-22T13:14:00Z,engine_temp_c out of range (-40 to 150)
+19,,20261222,2026-12-22T13:14:00Z,unknown equipment
+20,11,20261222,2026-12-22T13:14:00Z,ts is in the future
+21,6,20261222,2026-12-22T13:14:00Z,ts is in the future
+22,11,20261222,2026-12-22T13:14:00Z,fuel_pct must be a number
+23,5,20261222,2026-12-22T13:14:00Z,engine_temp_c out of range (-40 to 150)
+24,4,20261222,2026-12-22T13:14:00Z,fuel_pct must be a number
+25,12,20261222,2026-12-22T13:14:01Z,engine_temp_c out of range (-40 to 150)
+26,12,20261222,2026-12-22T13:14:01Z,engine_temp_c out of range (-40 to 150)
+27,,20261222,2026-12-22T13:14:01Z,unknown equipment
+28,4,20261222,2026-12-22T13:14:01Z,engine_temp_c out of range (-40 to 150)
+29,,20261222,2026-12-22T13:14:02Z,unknown equipment
+30,9,20261222,2026-12-22T13:14:02Z,fuel_pct must be a number
+31,4,20261222,2026-12-22T13:14:02Z,ts is in the future
+32,6,20261222,2026-12-22T13:14:02Z,ts is in the future
+33,,20261222,2026-12-22T13:14:02Z,unknown equipment
+34,3,20261222,2026-12-22T13:14:02Z,ts is in the future
+35,,20261222,2026-12-22T13:14:02Z,unknown equipment
+36,10,20261222,2026-12-22T13:14:03Z,ts is in the future
+37,6,20261222,2026-12-22T13:14:03Z,ts is in the future
+38,7,20261222,2026-12-22T13:14:03Z,ts is in the future
+39,4,20261222,2026-12-22T13:14:03Z,fuel_pct must be a number
+40,,20261222,2026-12-22T13:14:03Z,unknown equipment
+41,3,20261222,2026-12-22T13:14:03Z,ts is in the future
+42,9,20261222,2026-12-22T13:14:03Z,engine_temp_c out of range (-40 to 150)
+43,6,20261222,2026-12-22T13:14:03Z,fuel_pct must be a number
+44,,20261222,2026-12-22T13:14:03Z,unknown equipment
+45,,20261222,2026-12-22T13:14:04Z,unknown equipment
+46,10,20261222,2026-12-22T13:14:04Z,fuel_pct must be a number
+47,5,20261222,2026-12-22T13:14:04Z,fuel_pct must be a number
+48,,20261222,2026-12-22T13:14:04Z,unknown equipment
+49,,20261222,2026-12-22T13:14:04Z,unknown equipment
+50,,20261222,2026-12-22T13:14:04Z,unknown equipment
+51,5,20261222,2026-12-22T13:14:04Z,fuel_pct must be a number
+52,3,20261222,2026-12-22T13:14:05Z,ts is in the future
+53,3,20261222,2026-12-22T13:14:05Z,ts is in the future
+54,8,20261222,2026-12-22T13:14:05Z,ts is in the future
+55,3,20261222,2026-12-22T13:14:05Z,engine_temp_c out of range (-40 to 150)
+56,10,20261222,2026-12-22T13:14:05Z,fuel_pct must be a number
+57,11,20261222,2026-12-22T13:14:05Z,engine_temp_c out of range (-40 to 150)
+58,1,20261222,2026-12-22T13:14:05Z,engine_temp_c out of range (-40 to 150)
+59,,20261222,2026-12-22T13:14:05Z,unknown equipment
+60,8,20261222,2026-12-22T13:14:05Z,engine_temp_c out of range (-40 to 150)
+61,9,20261222,2026-12-22T13:14:08Z,fuel_pct must be a number
+62,,20261222,2026-12-22T13:14:33Z,unknown equipment
+63,,20261222,2026-12-22T13:14:51Z,unknown equipment
+64,,20261222,2026-12-22T13:15:02Z,unknown equipment
+65,2,20261222,2026-12-22T13:15:08Z,ts is in the future
+66,5,20261222,2026-12-22T13:15:14Z,fuel_pct must be a number
+67,,20261222,2026-12-22T13:15:23Z,unknown equipment
+68,,20261222,2026-12-22T13:15:32Z,unknown equipment
+69,7,20261222,2026-12-22T13:15:44Z,ts is in the future
+70,10,20261222,2026-12-22T13:16:48Z,fuel_pct must be a number
+71,1,20261222,2026-12-22T13:17:00Z,fuel_pct must be a number
+72,,20261222,2026-12-22T13:18:26Z,unknown equipment
+73,2,20261222,2026-12-22T13:18:33Z,ts is in the future
+74,5,20261222,2026-12-22T13:18:39Z,fuel_pct must be a number
+75,,20261222,2026-12-22T13:18:48Z,unknown equipment
+76,,20261222,2026-12-22T13:18:57Z,unknown equipment
+77,7,20261222,2026-12-22T13:19:09Z,ts is in the future
+78,1,20261222,2026-12-22T13:20:25Z,fuel_pct must be a number
+79,4,20261222,2026-12-22T13:22:14Z,engine_temp_c out of range (-40 to 150)
+80,11,20261222,2026-12-22T13:22:24Z,engine_temp_c out of range (-40 to 150)
+81,11,20261222,2026-12-22T13:22:42Z,ts is in the future
+82,8,20261222,2026-12-22T13:23:03Z,ts is in the future
+83,7,20261222,2026-12-22T13:23:12Z,ts is in the future
+84,6,20261222,2026-12-22T13:23:18Z,engine_temp_c out of range (-40 to 150)
+85,1,20261222,2026-12-22T13:24:44Z,fuel_pct must be a number
+86,6,20261222,2026-12-22T13:24:50Z,ts is in the future
+87,11,20261222,2026-12-22T13:24:53Z,ts is in the future
+88,11,20261222,2026-12-22T13:25:14Z,ts is in the future
+89,,20261222,2026-12-22T13:25:23Z,unknown equipment
+90,,20261222,2026-12-22T13:25:29Z,unknown equipment
+91,9,20261222,2026-12-22T13:25:47Z,fuel_pct must be a number
+92,8,20261222,2026-12-22T13:26:03Z,ts is in the future
+93,,20261222,2026-12-22T13:26:42Z,unknown equipment
+94,,20261222,2026-12-22T13:26:51Z,unknown equipment
+95,4,20261222,2026-12-22T13:27:04Z,ts is in the future
+96,11,20261222,2026-12-22T13:27:10Z,ts is in the future
+97,,20261222,2026-12-22T13:27:22Z,unknown equipment
+98,4,20261222,2026-12-22T13:27:37Z,engine_temp_c out of range (-40 to 150)
+99,4,20261222,2026-12-22T13:27:49Z,ts is in the future
+100,5,20261222,2026-12-22T13:27:49Z,fuel_pct must be a number
+101,,20261222,2026-12-22T13:28:53Z,unknown equipment
+102,6,20261222,2026-12-22T13:29:08Z,engine_temp_c out of range (-40 to 150)
+103,1,20261222,2026-12-22T13:29:08Z,engine_temp_c out of range (-40 to 150)
+104,,20261222,2026-12-22T13:29:45Z,unknown equipment
+105,3,20261222,2026-12-22T13:29:54Z,engine_temp_c out of range (-40 to 150)
+106,10,20261222,2026-12-22T13:30:03Z,engine_temp_c out of range (-40 to 150)
+107,1,20261222,2026-12-22T13:30:06Z,fuel_pct must be a number
+108,4,20261222,2026-12-22T13:30:12Z,fuel_pct must be a number
+109,,20261222,2026-12-22T13:30:21Z,unknown equipment
+110,2,20261222,2026-12-22T13:30:28Z,ts is in the future
+111,6,20261222,2026-12-22T13:30:46Z,fuel_pct must be a number
+112,8,20261222,2026-12-22T13:30:49Z,engine_temp_c out of range (-40 to 150)
+113,,20261222,2026-12-22T13:31:22Z,unknown equipment
+114,,20261222,2026-12-22T13:32:42Z,unknown equipment
+115,9,20261222,2026-12-22T13:32:42Z,fuel_pct must be a number
+116,10,20261222,2026-12-22T13:33:30Z,fuel_pct must be a number
+117,10,20261222,2026-12-22T13:34:49Z,engine_temp_c out of range (-40 to 150)
+118,5,20261222,2026-12-22T13:35:32Z,engine_temp_c out of range (-40 to 150)
+119,9,20261222,2026-12-22T13:35:44Z,ts is in the future
+120,7,20261222,2026-12-22T13:36:09Z,fuel_pct must be a number
+121,5,20261222,2026-12-22T13:36:15Z,engine_temp_c out of range (-40 to 150)
+122,,20261222,2026-12-22T13:36:24Z,unknown equipment
+123,,20261222,2026-12-22T13:36:48Z,unknown equipment
+124,11,20261222,2026-12-22T13:37:00Z,ts is in the future
+125,,20261222,2026-12-22T13:37:00Z,unknown equipment
+126,6,20261222,2026-12-22T13:37:03Z,fuel_pct must be a number
+127,9,20261222,2026-12-22T13:37:19Z,engine_temp_c out of range (-40 to 150)
+128,8,20261222,2026-12-22T13:37:37Z,ts is in the future
+129,,20261222,2026-12-22T13:37:37Z,unknown equipment
+130,9,20261222,2026-12-22T13:38:38Z,ts is in the future
+131,8,20261222,2026-12-22T13:38:48Z,ts is in the future
+132,1,20261222,2026-12-22T13:39:24Z,fuel_pct must be a number
+133,,20261222,2026-12-22T13:39:49Z,unknown equipment
+134,1,20261222,2026-12-22T13:40:01Z,engine_temp_c out of range (-40 to 150)
+135,12,20261222,2026-12-22T13:41:20Z,ts is in the future
+136,,20261222,2026-12-22T13:41:26Z,unknown equipment
+137,4,20261222,2026-12-22T13:41:44Z,ts is in the future
+138,10,20261222,2026-12-22T13:42:14Z,fuel_pct must be a number
+139,,20261222,2026-12-22T13:42:20Z,unknown equipment
+140,,20261222,2026-12-22T13:42:30Z,unknown equipment

@@ -1,0 +1,28 @@
+section,item,value
+shift,label,"Sat 19 Dec 2026, night shift"
+shift,start_awst,2026-12-19 18:00
+shift,end_awst,2026-12-20 06:00
+production,tonnes,37188.9
+production,cycles,168
+production,target_t,46000
+production,attainment_pct,80.8
+production,avg_cycle_min,15.1
+production,avg_payload_t,221.4
+production,previous_tonnes,0
+production,change_pct,
+production_by_truck,HT-01,7533.5
+production_by_truck,HT-02,7498.9
+production_by_truck,HT-03,7272.1
+production_by_truck,HT-04,7507.1
+production_by_truck,HT-05,7377.3
+equipment,availability_pct,100.0
+equipment,utilisation_pct,99.5
+equipment,unplanned_downtime_h,0.0
+equipment,planned_downtime_h,0.0
+equipment,stoppages,0
+fuel,litres,13416.6
+fuel,l_per_tonne,0.211
+fuel,idle_share_pct,0.0
+fuel,abnormal_l,0.0
+open_work_order,WO-00007,AST-10009 Scheduled service: EX-01 due 2026-12-24T13:13:56Z
+open_work_order,WO-00001,AST-10011 Inspect engine cooling system: Water truck 01 due 2026-12-20T05:18:56Z

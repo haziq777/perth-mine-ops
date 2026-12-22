@@ -1,0 +1,4 @@
+rule_key,rule,severity,creates_work_order,description
+1,ENGINE_TEMP_HIGH,critical,1,Engine temperature above the equipment limit
+2,EXCESS_IDLE,info,0,Engine running without moving for longer than the idle limit
+3,LOW_FUEL,warning,1,Fuel level below the low-fuel threshold

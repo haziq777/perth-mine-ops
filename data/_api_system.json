@@ -1,0 +1,1 @@
+{"uptime_s":1441,"python":"3.13.3","sqlite":"3.49.1","platform":"Darwin arm64","erp":"online","simulator_running":true,"database_bytes":4050944,"tables":{"telemetry":16937,"haul_cycles":1401,"state_log":96,"alerts":7,"outbox":4,"integration_events":48,"rejected":139,"duplicates":148,"dq_issues":33},"sse_subscribers":2,"retention_days":30,"assets":12}

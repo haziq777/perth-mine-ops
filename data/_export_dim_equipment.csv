@@ -1,0 +1,13 @@
+equipment_key,equipment_id,name,type,site,erp_asset_no,temp_limit_c,fuel_low_pct,equipment_type_key,commissioned_on,tank_l,payload_t
+1,DZ-01,Dozer 01,dozer,"Demo site near Boddington, WA (synthetic data)",AST-10012,100.0,15.0,1,2019-10-21,1000.0,
+2,EX-01,Excavator 01,excavator,"Demo site near Boddington, WA (synthetic data)",AST-10009,100.0,15.0,2,2018-02-11,2500.0,
+3,EX-02,Excavator 02,excavator,"Demo site near Boddington, WA (synthetic data)",AST-10010,100.0,15.0,2,2020-02-27,2500.0,
+4,HT-01,Haul truck 01,haul_truck,"Demo site near Boddington, WA (synthetic data)",AST-10001,105.0,15.0,3,2019-03-14,3000.0,220.0
+5,HT-02,Haul truck 02,haul_truck,"Demo site near Boddington, WA (synthetic data)",AST-10002,105.0,15.0,3,2019-03-14,3000.0,220.0
+6,HT-03,Haul truck 03,haul_truck,"Demo site near Boddington, WA (synthetic data)",AST-10003,105.0,15.0,3,2020-08-02,3000.0,220.0
+7,HT-04,Haul truck 04,haul_truck,"Demo site near Boddington, WA (synthetic data)",AST-10004,105.0,15.0,3,2021-01-20,3000.0,220.0
+8,HT-05,Haul truck 05,haul_truck,"Demo site near Boddington, WA (synthetic data)",AST-10005,105.0,15.0,3,2022-05-09,3000.0,220.0
+9,LD-01,Wheel loader 01,loader,"Demo site near Boddington, WA (synthetic data)",AST-10008,100.0,15.0,4,2018-09-25,1200.0,
+10,PU-01,Dewatering pump 01,pump,"Demo site near Boddington, WA (synthetic data)",AST-10006,90.0,20.0,5,2020-11-30,600.0,
+11,PU-02,Dewatering pump 02,pump,"Demo site near Boddington, WA (synthetic data)",AST-10007,90.0,20.0,5,2021-06-18,600.0,
+12,WT-01,Water truck 01,water_truck,"Demo site near Boddington, WA (synthetic data)",AST-10011,105.0,15.0,6,2021-09-06,1500.0,

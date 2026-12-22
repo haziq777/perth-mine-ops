@@ -1,0 +1,6 @@
+work_order_id,equipment_key,completed_date_key,category,labour_hours,labour_cost_calculated,material_cost_recorded,total_cost
+WO-00004,9,20261222,corrective,1.7,229.5,1356.0,1585.5
+WO-00003,7,20261222,corrective,1.9,256.5,1736.0,1992.5
+WO-00002,7,20261220,corrective,3.3,445.5,373.0,818.5
+WO-00005,6,20261221,planned,6.0,810.0,991.0,1801.0
+WO-00006,10,20261220,planned,4.0,540.0,1018.0,1558.0

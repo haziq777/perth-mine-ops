@@ -1,0 +1,18 @@
+kpi,category,unit,source,definition,method
+Total tonnes moved,Production,t,haul_cycles.payload_t,Sum of payload over haul cycles completed (dump time) inside the period.,"SUM(payload_t) WHERE cycle_end in [start, end). A cycle counts in the period in which it is dumped."
+Completed cycles,Production,count,haul_cycles,Number of loaded haul cycles dumped in the period.,COUNT(*) over the same cycles.
+Average cycle time,Production,min,haul_cycles.cycle_s,Mean time between consecutive dumps of the same truck.,AVG(cycle_s)/60.
+Average payload,Production,t,haul_cycles.payload_t,Mean payload per cycle.,AVG(payload_t).
+Plan attainment,Production,%,haul_cycles + settings.production.target_t_per_shift,Tonnes moved as a percentage of the configured shift target.,tonnes / target * 100. Only meaningful for a full shift; a shift in progress is shown as 'to date'.
+Availability,Equipment,%,"state_log, ERP planned work orders",Share of scheduled time the machine was not down for unplanned reasons.,(T - planned_down - unplanned_down) / (T - planned_down). Down time that overlaps a planned ERP work order window is planned. Periods with no telemetry are excluded and reported as coverage.
+Utilisation,Equipment,%,state_log,"Share of available time the machine was operating (moving, or running for a pump).",operating_h / (operating_h + idle_h).
+Unplanned downtime,Equipment,h,"state_log, ERP work orders",Hours with the engine off outside any planned maintenance window.,See availability.
+MTBF,Equipment,h,state_log,Mean operating time between unplanned stoppages.,operating_h / unplanned stoppages. Not shown (null) when there were no stoppages in the period. Short windows give very uncertain values.
+MTTR,Equipment,h,state_log,Mean duration of an unplanned stoppage.,unplanned_down_h / unplanned stoppages.
+Fuel used,Efficiency,L,"telemetry.fuel_pct, equipment.tank_l","Fuel consumed, derived from falling fuel level between consecutive readings.","SUM(max(0, fuel_pct[t-1] - fuel_pct[t]) * tank_l / 100). Increases (refuelling) are ignored. Intervals consuming faster than 25% of the tank per hour are reported separately as abnormal loss."
+Fuel per tonne,Efficiency,L/t,fuel + haul_cycles,Haul-truck fuel used divided by tonnes moved.,truck fuel_L / tonnes.
+Idle fuel share,Efficiency,%,telemetry,Share of fuel burned while the engine was on and the machine stationary.,fuel in intervals ending with speed = 0 and engine on / total fuel.
+Open work orders,Maintenance,count,ERP work_orders,Work orders not yet completed.,COUNT(status != completed).
+Overdue work orders,Maintenance,count,ERP work_orders,"Open work orders past their SLA due time (high 4 h, medium 24 h, low 72 h).",COUNT(status != completed AND due_at < now).
+Time to acknowledge / resolve,Maintenance,h,ERP work_orders,Mean hours from creation to acknowledgement and to completion.,AVG over work orders completed in the period.
+Repeat incident rate,Maintenance,%,alerts,Share of critical/warning alerts whose machine and rule had another alert in the previous 72 hours.,repeat alerts / alerts.

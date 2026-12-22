@@ -1,0 +1,1 @@
+{"anomalies":[{"type":"repeated_fault","equipment_id":"HT-04","severity":"warning","detail":"ENGINE_TEMP_HIGH raised 2 times in 7 days (last 2026-12-22T04:18:56Z)","evidence":"alerts"}]}
