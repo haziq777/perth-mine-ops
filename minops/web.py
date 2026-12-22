@@ -166,8 +166,12 @@ def erp_handler(erp):
                 return False
             return True
 
-        def _get(self):
+        def _path(self):
             p = urlparse(self.path).path
+            return p[3:] if p.startswith("/v1/") else p
+
+        def _get(self):
+            p = self._path()
             if p == "/health":
                 return self.send_json(200, {"status": "ok", "service": "simulated ERP"})
             if p == "/":
@@ -187,15 +191,19 @@ def erp_handler(erp):
         def _post(self):
             if not self._check_key():
                 return
-            p = urlparse(self.path).path
+            p = self._path()
             body = self.read_json()
             if body is None:
                 return self.send_json(400, {"error": "invalid JSON body"})
             if p == "/work-orders":
-                status, resp = erp.create_work_order(body)
+                status, resp = erp.create_work_order(body, self.headers.get("X-Correlation-ID"))
+                return self.send_json(status, resp)
+            if p.startswith("/work-orders/") and p.endswith("/acknowledge"):
+                status, resp = erp.acknowledge(p.split("/")[2])
                 return self.send_json(status, resp)
             if p.startswith("/work-orders/") and p.endswith("/complete"):
-                status, resp = erp.complete(p.split("/")[2], body.get("completed_at") if isinstance(body, dict) else None)
+                b = body if isinstance(body, dict) else {}
+                status, resp = erp.complete(p.split("/")[2], b.get("completed_at"), b.get("labour_hours"), b.get("material_cost"))
                 return self.send_json(status, resp)
             return self.send_json(404, {"error": "not found"})
 

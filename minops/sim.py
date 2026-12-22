@@ -118,12 +118,12 @@ class Simulator:
         pump_pos = [min(edge, key=lambda v, st=routes[k].pts[0]: _metres(v, st)) for k in ("HAUL-A", "HAUL-B")]
         self.machines = {}
         pumps = iter(pump_pos)
-        for eid, _, t, _, tl, _ in EQUIPMENT:
+        for eid, _, t, _, tl, *_ in EQUIPMENT:
             if t == "pump":
                 self.machines[eid] = Machine(eid, t, tl, self.rng, fixed=tuple(next(pumps)))
             else:
-                self.machines[eid] = Machine(eid, t, tl, self.rng, route=routes[ASSIGN[eid]])
-        self.fuel_low = {eid: fl for eid, _, _, _, _, fl in EQUIPMENT}
+                self.machines[eid] = Machine(eid, t, tl, self.rng, route=routes[ASSIGN.get(eid, "HAUL-A")])
+        self.fuel_low = {row[0]: row[5] for row in EQUIPMENT}
         self.lock = threading.Lock()
         self.live = False
 
