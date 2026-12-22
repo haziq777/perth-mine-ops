@@ -19,9 +19,9 @@ Mine sites generate continuous machine data, but the people who maintain equipme
 5. Provide clean, modelled data for Power BI reporting.
 
 ## 4. Scope
-**In scope:** telemetry ingestion and validation, rules and alerts, ERP work-order integration, live dashboard, star-schema export, automated tests.
+**In scope:** telemetry and haul-cycle ingestion and validation, rules and anomaly checks, ERP work-order integration, live dashboard and map, KPIs, finance, shift handover, data-quality centre, role-based access and audit, star-schema export, a read-only copilot, demo scenarios, automated tests. The wider requirements are in `REQUIREMENTS.md`.
 **Site:** a demo site modelled on the geography of a real Western Australian mine (map data from OpenStreetMap). Operational data is synthetic and not affiliated with any operator.
-**Out of scope:** real SAP/Maximo connectivity, real telemetry hardware, user management, predictive maintenance models, mobile app.
+**Out of scope:** real SAP/Maximo connectivity, real telemetry hardware, machine-learning prediction, MFA or single sign-on, mobile app.
 
 ## 5. Stakeholders (roles)
 | Role | Interest |
@@ -41,7 +41,7 @@ Mine sites generate continuous machine data, but the people who maintain equipme
 | FR-4 | The system shall raise an alert when engine temperature exceeds the machine's limit, fuel falls below its threshold, or a truck/loader idles beyond the idle limit. | Must |
 | FR-5 | An alert shall clear automatically once the condition has recovered by a defined margin; only one open alert per machine and rule may exist. | Must |
 | FR-6 | Temperature and fuel alerts shall create one work order each in the ERP, using the ERP's own asset number. | Must |
-| FR-7 | If the ERP is unavailable, work orders shall be retained and delivered later, once only. | Must |
+| FR-7 | If the ERP is unavailable, work orders shall be retained and delivered later, producing exactly one work order (at-least-once delivery from the outbox, deduplicated by the ERP on an idempotency key). | Must |
 | FR-8 | The dashboard shall show fleet state, open alerts, ERP work orders and data-quality figures, updating live. | Must |
 | FR-9 | Completing a work order shall be visible in the dashboard. | Should |
 | FR-10 | The system shall export dimensions and facts as CSV suitable for Power BI. | Must |
@@ -50,7 +50,7 @@ Mine sites generate continuous machine data, but the people who maintain equipme
 ## 7. Non-functional requirements
 - **Integrity:** no lost or duplicated work orders under retries or concurrent requests.
 - **Auditability:** every rejected reading and every alert is stored with timestamps.
-- **Security (prototype level):** ERP calls require an API key; no real credentials in code or data.
+- **Security (demo level, not certified):** role-based access on every endpoint, ERP calls need a per-install key, secrets are never in source or the browser. See `SECURITY.md` for known gaps.
 - **Portability:** runs locally with no installs beyond Python 3.
 - **Testability:** automated tests cover validation, rules, concurrency, outage recovery and exports.
 

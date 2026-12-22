@@ -22,10 +22,10 @@ The 27 original tests were never edited. One of them requires `/app.js` to be se
 
 ## Browser verification
 
-Headless Chrome drove every page route (24 including one equipment page) while signed in, at 1920x1080, 1440x900, 1024x768 and 390x844, as `admin`, `executive` and `analyst`. The check records console errors, page-level horizontal scroll, empty pages, error banners and basic accessibility (missing h1, duplicate ids, unlabelled controls).
+Headless Chrome drove every page route (24 including one equipment page): as `admin` at 1440x900 and 1920x1080, as `executive` at 1024x768 and as `analyst` at 390x844. Other role and size combinations were not run. The check records console errors, page-level horizontal scroll, empty pages, error banners and basic accessibility (missing h1, duplicate ids, unlabelled controls).
 
-- Console errors: none on any page at any size.
-- Page-level horizontal scroll: none at any size.
+- Console errors: none on any page in those runs.
+- Page-level horizontal scroll: none in those runs.
 - Accessibility problems found and fixed: map without a heading, an unlabelled select, unlabelled sliders, no heading on the "No access" view.
 - At 390 px width the content area still reports overflow on five pages (equipment, production, health, finance, integration); wide tables scroll inside their cards instead of the page. Known and not fully fixed.
 - Restricted roles see only permitted navigation and a "No access" view for others.
