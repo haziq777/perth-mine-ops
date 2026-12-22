@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in · Perth Mine Ops</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 26 14 6l5 9 3-5 7 16z' fill='%235fb3c4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<main class="loginwrap">
+  <form class="loginbox" id="form" autocomplete="on">
+    <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M3 26 14 6l5 9 3-5 7 16z" fill="#5fb3c4"/><path d="M14 6l5 9-3 4-4-2z" fill="#2f6f7d"/></svg>
+    <h1>Perth Mine Ops</h1>
+    <p class="muted" style="margin:0 0 18px">Integrated Mining Operations Intelligence</p>
+    <div class="field"><label for="u">Username</label><input id="u" type="text" name="username" autocomplete="username" required autofocus></div>
+    <div class="field"><label for="p">Password</label><input id="p" type="password" name="password" autocomplete="current-password" required></div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn primary" style="width:100%" id="go" type="submit">Sign in</button>
+    <p class="muted small" style="margin-top:18px"><span class="chip syn">Synthetic data</span> This is a demonstration system. All equipment, readings and work orders are simulated. Accounts are created on first run; see <span class="mono">data/demo-accounts.txt</span>.</p>
+  </form>
+</main>
+<script type="module" src="/js/login.js"></script>
+</body>
+</html>
