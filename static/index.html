@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Perth Mine Ops – live fleet, alerts and work orders</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 26 14 6l5 9 3-5 7 16z' fill='%23f59e0b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/vendor/leaflet.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M3 26 14 6l5 9 3-5 7 16z" fill="#f59e0b"/><path d="M14 6l5 9-3 4-4-2z" fill="#fbbf24"/></svg>
+    <div>
+      <h1>Perth Mine Ops</h1>
+      <p id="site-name">Loading site…</p>
+    </div>
+  </div>
+  <div class="topright">
+    <span class="synthetic" title="Map geometry is real (OpenStreetMap). Machines, readings and work orders are simulated.">Synthetic data</span>
+    <span id="clock" class="clock"></span>
+    <span id="conn" class="pill off">Connecting…</span>
+  </div>
+</header>
+
+<main>
+  <section class="kpis" id="kpis"></section>
+
+  <section id="banner" class="banner info" role="status">
+    <strong id="banner-title">Watching the fleet</strong>
+    <span id="banner-text">Select a machine on the map or in the list, then cause a fault to watch the system react end to end.</span>
+  </section>
+
+  <div class="workspace">
+    <section class="card mapcard">
+      <div class="card-head">
+        <h2>Site map</h2>
+        <div class="seg" role="group" aria-label="Map style">
+          <button id="lay-sat" class="on">Satellite</button>
+          <button id="lay-map">Map</button>
+          <button id="recentre" class="plain">Recentre</button>
+        </div>
+      </div>
+      <div class="mapwrap">
+        <div id="map" aria-label="Map of the mine site with live equipment positions"></div>
+        <div class="legend" aria-hidden="true">
+          <span><i class="lg pit"></i>Pit</span><span><i class="lg plant"></i>Plant</span><span><i class="lg waste"></i>Waste / quarry</span>
+          <span><i class="lg road"></i>Haul road</span><span><i class="lg truck"></i>Truck</span><span><i class="lg pump"></i>Pump</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="card side">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-fleet" class="on" data-tab="fleet">Fleet</button>
+        <button role="tab" id="tab-alerts" data-tab="alerts">Alerts <b id="cnt-alerts" class="cnt">0</b></button>
+        <button role="tab" id="tab-wos" data-tab="wos">Work orders <b id="cnt-wos" class="cnt">0</b></button>
+      </div>
+      <div id="pane-fleet" class="pane"><div id="fleet" class="fleetlist"></div></div>
+      <div id="pane-alerts" class="pane hidden"><div id="alerts" class="rows"></div></div>
+      <div id="pane-wos" class="pane hidden"><div id="wos" class="rows"></div><p id="erp-warn" class="muted small"></p></div>
+    </aside>
+  </div>
+
+  <section class="card detail" id="detail"></section>
+
+  <div class="trio">
+    <section class="card">
+      <h2>Live activity</h2>
+      <ul id="feed" class="feed"><li class="empty">Waiting for events…</li></ul>
+    </section>
+    <section class="card">
+      <h2>Data quality <small class="hint">bad data caught at the door</small></h2>
+      <ul id="rejected" class="feed small"></ul>
+    </section>
+    <section class="card">
+      <h2>Power BI / Fabric export <small class="hint">star schema CSV</small></h2>
+      <div id="exports" class="exports"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>Telemetry API</b> receives readings, rejects impossible values and ignores repeats.</li>
+      <li><b>Rules</b> check each reading (hot engine, low fuel, long idle) and open or close alerts.</li>
+      <li><b>Integration layer</b> turns serious alerts into work orders in a separate ERP, translating machine IDs to ERP asset numbers and retrying safely if the ERP is down.</li>
+      <li><b>Exports</b> publish clean fact and dimension tables for Power BI.</li>
+    </ol>
+  </section>
+  <footer class="foot" id="foot"></footer>
+</main>
+<script src="/vendor/leaflet.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
