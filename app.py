@@ -125,8 +125,12 @@ def main():
         seed_history(ops, erp, sim)
     else:                                                      # resume the simulation from the stored engine hours
         with connect(ops.path) as c:
-            for row in c.execute("SELECT equipment_id, MAX(engine_hours) h FROM telemetry GROUP BY equipment_id"):
-                sim.machines[row["equipment_id"]].hours = row["h"]
+            for row in c.execute("SELECT t.equipment_id, t.engine_hours h, t.fuel_pct f, t.engine_temp_c temp FROM telemetry t "
+                                 "JOIN (SELECT equipment_id, MAX(ts) ts FROM telemetry GROUP BY equipment_id) m "
+                                 "ON m.equipment_id = t.equipment_id AND m.ts = t.ts"):
+                mach = sim.machines.get(row["equipment_id"])
+                if mach:                                       # continue from the last stored state so restarts leave no jump in the data
+                    mach.hours, mach.fuel, mach.temp = row["h"], row["f"], row["temp"]
 
     def retry_loop():
         while True:

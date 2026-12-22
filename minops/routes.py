@@ -9,7 +9,7 @@ from datetime import date
 
 from . import analytics as A
 from . import controls, copilot, dq, finance, scenarios
-from .db import connect, utc_iso
+from .db import connect, epoch_of, utc_iso
 from .ops import EQUIPMENT, TYPE_LABEL
 from .security import ROLES, permission_matrix_markdown
 from .web import Reply
@@ -90,10 +90,16 @@ def extension(api):
     R("GET", "/api/equipment/{id}", "ops.view", equipment)
 
     # ---- shifts ----
-    R("GET", "/api/shifts", "analytics.view", lambda c: (200, {"shifts": [
-        {**s, "production": A.production(ops, s["start"], s["end"], ops.clock())["tonnes"]}
-        for s in A.recent_shifts(ops.clock(), c.int_arg("n", 14, 1, 60))],
-        "target_t_per_shift": ops.settings()["production"]["target_t_per_shift"]}))
+    def shift_list(c):
+        with connect(ops.path) as db:
+            first = db.execute("SELECT MIN(ts) FROM telemetry").fetchone()[0]
+        first = epoch_of(first) if first else None
+        return {"shifts": [
+            {**s, "production": A.production(ops, s["start"], s["end"], ops.clock())["tonnes"],
+             "has_data": first is not None and s["end"] > first}          # a shift that ended before the first reading has no data, not zero output
+            for s in A.recent_shifts(ops.clock(), c.int_arg("n", 14, 1, 60))],
+        "target_t_per_shift": ops.settings()["production"]["target_t_per_shift"]}
+    R("GET", "/api/shifts", "analytics.view", lambda c: (200, shift_list(c)))
 
     def shift(c):
         try:

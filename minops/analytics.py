@@ -461,7 +461,10 @@ def shift_report(ops, day, which, now=None):
     s, e = shift_window(day, which)
     pday = day - timedelta(days=1)
     ps, pe = shift_window(pday, which)
-    cur, prev = production(ops, s, e, now), production(ops, ps, pe, now)
+    in_progress = s <= now < e
+    # an unfinished shift is compared with the same point of the previous shift, not with its full total
+    prev_end = ps + (now - s) if in_progress else pe
+    cur, prev = production(ops, s, e, now), production(ops, ps, prev_end, now)
     eqt, peqt = equipment_time(ops, s, e, now), equipment_time(ops, ps, pe, now)
     target = ops.settings()["production"]["target_t_per_shift"]
     elapsed = min(1.0, max(0.0, (now - s) / (e - s)))
@@ -478,7 +481,8 @@ def shift_report(ops, day, which, now=None):
         "in_progress": s <= now < e, "elapsed_pct": round(100 * elapsed),
         "production": {**cur, "target_t": target, "attainment_pct": _pct(cur["tonnes"], target),
                        "pace_pct": _pct(cur["tonnes"], target * elapsed) if 0 < elapsed < 1 else None,
-                       "previous_tonnes": prev["tonnes"], "change_pct": _delta(cur["tonnes"], prev["tonnes"])},
+                       "previous_tonnes": prev["tonnes"], "change_pct": _delta(cur["tonnes"], prev["tonnes"]),
+                       "previous_basis": "same point of the previous shift" if in_progress else "full previous shift"},
         "equipment": {**avail, "previous_availability_pct": pavail["availability_pct"], "by_machine": eqt["equipment"],
                       "planned_data_available": eqt["planned_data_available"]},
         "fuel": {"litres": fe["litres"], "l_per_tonne": fe["l_per_tonne"], "idle_share_pct": fe["idle_share_pct"],
