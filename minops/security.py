@@ -152,8 +152,8 @@ def password_problem(password, username=""):
         return "password must be at least 12 characters"
     if len(password) > 200:
         return "password too long"
-    if username and password.lower() == username.lower():
-        return "password must not equal the username"
+    if username and len(username) >= 3 and username.lower() in password.lower():
+        return "password must not contain the username"
     return None
 
 

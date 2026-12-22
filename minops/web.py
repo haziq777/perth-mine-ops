@@ -280,6 +280,8 @@ def _core_routes(api):
                 return fn(c)
             except ValueError as e:
                 return _bad(str(e))
+            except LookupError:
+                return 404, {"error": "user not found", "code": "not_found"}
         return h
     R("POST", "/api/users", "users.manage", admin(lambda c: (auth.create_user(
         c.body.get("username"), c.body.get("display_name") or c.body.get("username"), c.body.get("role"),

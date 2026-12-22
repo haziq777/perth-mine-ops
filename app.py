@@ -24,6 +24,7 @@ from minops.erp import Erp
 from minops.ops import Ops, parse_ts
 from minops.security import Auth, seed_demo_users
 from minops.sim import Simulator
+from minops.routes import extension
 from minops.web import erp_handler, ops_handler, start
 
 HERE = Path(__file__).resolve().parent
@@ -103,7 +104,7 @@ def main():
     ops = Ops(str(data / "ops.db"), f"http://127.0.0.1:{config.ERP_PORT}", sec["erp_key"])
     auth = Auth(str(data / "auth.db"), secure_cookies=tls)
     ops.auth = auth
-    ops_srv = start(ops_handler(ops, auth, sec["device_key"]), config.OPS_PORT, host)
+    ops_srv = start(ops_handler(ops, auth, sec["device_key"], extensions=(extension,)), config.OPS_PORT, host)
     if tls:
         ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         ctx.minimum_version = ssl.TLSVersion.TLSv1_2
