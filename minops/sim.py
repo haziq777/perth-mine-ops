@@ -93,7 +93,7 @@ class Machine:
 
     def advance(self, dt, t_start):
         """Move along the road for dt seconds starting at epoch t_start; returns speed in km/h at the end."""
-        speed, t = 0.0, t_start
+        speed, t, moved = 0.0, t_start, 0.0
         while dt > 0 and self.route:
             if self.dwell > 0:
                 used = min(self.dwell, dt)
@@ -112,6 +112,7 @@ class Machine:
             self.d += self.dir * room
             dt -= t_to_end
             t += t_to_end
+            moved = kph                                          # it drove during this step, even if it ends at a stop
             if self.dir > 0:                                     # arrived at the dump: a haul cycle is complete
                 if self.type == "haul_truck" and self.last_dump is not None:
                     payload = max(120.0, min(260.0, self.rng.gauss(self.payload_t or 220, 9)))
@@ -124,7 +125,7 @@ class Machine:
                 self.dwell = self.load_s
             self.dir = -self.dir
             speed = 0.0
-        return speed
+        return speed or moved
 
     def position(self):
         return self.fixed if self.fixed else self.route.at(self.d)
