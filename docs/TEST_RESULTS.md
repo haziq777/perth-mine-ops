@@ -30,7 +30,7 @@ Headless Chrome drove every page route (24 including one equipment page): as `ad
 - At 390 px width the content area still reports overflow on five pages (equipment, production, health, finance, integration); wide tables scroll inside their cards instead of the page. Known and not fully fixed.
 - Restricted roles see only permitted navigation and a "No access" view for others.
 
-This browser tour is a script kept outside the repository, so it is not part of the automated suite. Contrast ratios were not measured and no screen reader was used.
+The tour is `tools/browser_tour.mjs` (needs the app running and Chrome); it is not part of the automated unit suite. Contrast ratios were not measured and no screen reader was used.
 
 ## Not tested
 
