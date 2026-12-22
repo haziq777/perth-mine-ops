@@ -232,12 +232,20 @@ def _core_routes(api):
         c.arg("correlation_id"), c.int_arg("limit", 200, 1, 500))}))
     R("GET", "/api/integration/outbox", "integration.view", lambda c: (200, {"outbox": ops.outbox_rows(
         c.arg("status"), c.int_arg("limit", 100, 1, 500))}))
-    R("GET", "/api/integration/reconcile", "integration.view", lambda c: (200, ops.reconcile()))
+    def reconcile(c):
+        r = ops.reconcile()
+        return (200, r) if r is not None else (502, {"error": "ERP unreachable, cannot reconcile", "code": "erp_unreachable"})
+    R("GET", "/api/integration/reconcile", "integration.view", reconcile)
 
     def replay(c):
-        status, resp = ops.replay_dead_letter(int(c.params["id"]), c.principal.username)
-        _audit(c, "integration.replay", f"outbox:{c.params['id']}", "success" if status == 200 else "failure")
-        return status, resp
+        try:
+            sent = ops.replay_dead_letter(int(c.params["id"]), c.principal.username)
+        except LookupError:
+            return 404, {"error": "integration event not found", "code": "not_found"}
+        except ValueError as e:
+            return _bad(str(e))
+        _audit(c, "integration.replay", f"outbox:{c.params['id']}")
+        return 200, {"replayed": True, "delivered_now": sent}
     R("POST", "/api/integration/outbox/{id}/replay", "integration.replay", replay)
     R("POST", "/api/integration/flush", "integration.replay", lambda c: (200, {"result": ops.flush_outbox()}))
 
@@ -555,6 +563,8 @@ def erp_handler(erp):
         def _get(self):
             p = self._path()
             if p == "/health":
+                if self._down():
+                    return
                 return self.send_json(200, {"status": "ok", "service": "simulated ERP"})
             if p == "/":
                 return self.send_json(200, {
